@@ -1,0 +1,223 @@
+/* Sistema de Gestión de Pedidos — estilos del dashboard */
+
+:root {
+  --azul: #2563eb;
+  --azul-oscuro: #1d4ed8;
+  --gris-fondo: #f3f4f6;
+  --gris-borde: #e5e7eb;
+  --gris-texto: #374151;
+  --gris-suave: #6b7280;
+  --rojo: #dc2626;
+  --verde: #16a34a;
+  --amarillo: #f59e0b;
+  --blanco: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--gris-fondo);
+  color: var(--gris-texto);
+  font-size: 15px;
+}
+
+.topbar {
+  background: var(--azul);
+  color: var(--blanco);
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.topbar h1 { margin: 0; font-size: 22px; }
+
+/* Correo del proveedor */
+.oculto { display: none; }
+.correo-meta { font-size: 13px; color: var(--gris-suave); margin-bottom: 10px; }
+.correo-resumen { white-space: pre-wrap; line-height: 1.5; }
+
+.contenedor {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px 60px;
+}
+
+.card {
+  background: var(--blanco);
+  border: 1px solid var(--gris-borde);
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+}
+.card h2 { margin-top: 0; font-size: 18px; }
+
+/* Recordatorios */
+.recordatorios { display: flex; flex-direction: column; gap: 8px; }
+.recordatorio {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--gris-fondo);
+  border-left: 4px solid var(--azul);
+}
+.recordatorio.vencido { border-left-color: var(--rojo); background: #fef2f2; }
+.recordatorio .info { display: flex; flex-direction: column; }
+.recordatorio .fecha { font-size: 13px; color: var(--gris-suave); }
+.recordatorio.vencido .fecha { color: var(--rojo); font-weight: 600; }
+.sin-datos { color: var(--gris-suave); font-style: italic; }
+
+/* Tabs */
+.tabs { display: flex; gap: 4px; margin-bottom: 16px; }
+.tab {
+  background: none;
+  border: none;
+  padding: 10px 18px;
+  cursor: pointer;
+  font-size: 15px;
+  color: var(--gris-suave);
+  border-bottom: 3px solid transparent;
+}
+.tab.activo { color: var(--azul); border-bottom-color: var(--azul); font-weight: 600; }
+.tab-panel { display: none; }
+.tab-panel.activo { display: block; }
+
+/* Barra de acciones */
+.barra-acciones {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+/* Botones */
+.btn {
+  background: var(--blanco);
+  border: 1px solid var(--gris-borde);
+  border-radius: 6px;
+  padding: 7px 14px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--gris-texto);
+}
+.btn:hover { background: var(--gris-fondo); }
+.btn-primario { background: var(--azul); color: var(--blanco); border-color: var(--azul); }
+.btn-primario:hover { background: var(--azul-oscuro); }
+.btn-peligro { color: var(--rojo); border-color: #fca5a5; }
+.btn-peligro:hover { background: #fef2f2; }
+.btn-mini { padding: 4px 8px; font-size: 13px; }
+
+/* Tablas */
+.tabla-wrap {
+  background: var(--blanco);
+  border: 1px solid var(--gris-borde);
+  border-radius: 10px;
+  overflow-x: auto;
+}
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--gris-borde); }
+th { font-size: 13px; text-transform: uppercase; color: var(--gris-suave); letter-spacing: 0.03em; }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: #fafafa; }
+.acciones-celda { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* Badges de estatus */
+.badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--gris-fondo);
+  color: var(--gris-texto);
+  white-space: nowrap;
+}
+.badge-ingresado          { background: #e0e7ff; color: #3730a3; }
+.badge-muestra_enviada    { background: #cffafe; color: #155e75; }
+.badge-muestra_aprobada   { background: #d1fae5; color: #065f46; }
+.badge-orden_enviada      { background: #fef3c7; color: #92400e; }
+.badge-esperando_shipping { background: #fed7aa; color: #9a3412; }
+.badge-entregado          { background: #dcfce7; color: #166534; }
+.badge-cobrado            { background: #bbf7d0; color: #14532d; }
+
+.pago-si { color: var(--verde); font-weight: 600; }
+.pago-no { color: var(--rojo); font-weight: 600; }
+
+/* Modales */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 100;
+}
+.modal.oculto { display: none; }
+.modal-contenido {
+  background: var(--blanco);
+  border-radius: 12px;
+  padding: 24px;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.modal-contenido h2 { margin-top: 0; }
+.modal form label, .modal > .modal-contenido > label {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.modal input, .modal select, .modal textarea {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px 10px;
+  border: 1px solid var(--gris-borde);
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 400;
+  font-family: inherit;
+}
+.fila { display: flex; gap: 12px; }
+.fila label { flex: 1; }
+.modal-acciones { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+
+/* Historial */
+.historial-item {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--gris-borde);
+}
+.historial-item:last-child { border-bottom: none; }
+.historial-item .desc { font-weight: 600; }
+.historial-item .meta { font-size: 13px; color: var(--gris-suave); }
+
+/* Toast */
+#toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--gris-texto);
+  color: var(--blanco);
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+  z-index: 200;
+}
+#toast.visible { opacity: 1; }
+#toast.error { background: var(--rojo); }

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión de Pedidos</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <h1>📦 Gestión de Pedidos</h1>
+    <button id="btn-revisar-correo" class="btn">📧 Revisar correo del proveedor</button>
+  </header>
+
+  <main class="contenedor">
+
+    <!-- Resumen del correo del proveedor -->
+    <section id="seccion-correo" class="card oculto">
+      <h2>📧 Resumen del correo del proveedor</h2>
+      <div id="correo-meta" class="correo-meta"></div>
+      <div id="correo-resumen" class="correo-resumen"></div>
+    </section>
+
+    <!-- Recordatorios pendientes -->
+    <section id="seccion-recordatorios" class="card">
+      <h2>🔔 Recordatorios pendientes</h2>
+      <div id="lista-recordatorios" class="recordatorios"></div>
+    </section>
+
+    <!-- Pestañas -->
+    <nav class="tabs">
+      <button class="tab activo" data-tab="pedidos">Pedidos</button>
+      <button class="tab" data-tab="clientes">Clientes</button>
+    </nav>
+
+    <!-- Pedidos -->
+    <section id="tab-pedidos" class="tab-panel activo">
+      <div class="barra-acciones">
+        <label>
+          Filtrar por estatus:
+          <select id="filtro-estatus">
+            <option value="">Todos</option>
+          </select>
+        </label>
+        <button id="btn-nuevo-pedido" class="btn btn-primario">+ Nuevo pedido</button>
+      </div>
+      <div class="tabla-wrap">
+        <table id="tabla-pedidos">
+          <thead>
+            <tr>
+              <th>Cliente</th>
+              <th>Descripción</th>
+              <th>Cant.</th>
+              <th>Monto</th>
+              <th>Evento</th>
+              <th>Objetivo entrega</th>
+              <th>Estatus</th>
+              <th>Pagado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Clientes -->
+    <section id="tab-clientes" class="tab-panel">
+      <div class="barra-acciones">
+        <button id="btn-nuevo-cliente" class="btn btn-primario">+ Nuevo cliente</button>
+      </div>
+      <div class="tabla-wrap">
+        <table id="tabla-clientes">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Teléfono</th>
+              <th>Email</th>
+              <th>Notas</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal pedido -->
+  <div id="modal-pedido" class="modal oculto">
+    <div class="modal-contenido">
+      <h2 id="titulo-modal-pedido">Nuevo pedido</h2>
+      <form id="form-pedido">
+        <input type="hidden" id="pedido-id">
+        <label>Cliente
+          <select id="pedido-cliente"></select>
+        </label>
+        <label>Descripción *
+          <input type="text" id="pedido-descripcion" required>
+        </label>
+        <div class="fila">
+          <label>Cantidad
+            <input type="number" id="pedido-cantidad" min="0">
+          </label>
+          <label>Monto
+            <input type="number" id="pedido-monto" min="0" step="0.01">
+          </label>
+        </div>
+        <label>Fecha del evento
+          <input type="date" id="pedido-fecha-evento">
+        </label>
+        <label>Notas
+          <textarea id="pedido-notas" rows="2"></textarea>
+        </label>
+        <div class="modal-acciones">
+          <button type="button" class="btn" data-cerrar-modal>Cancelar</button>
+          <button type="submit" class="btn btn-primario">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal cliente -->
+  <div id="modal-cliente" class="modal oculto">
+    <div class="modal-contenido">
+      <h2 id="titulo-modal-cliente">Nuevo cliente</h2>
+      <form id="form-cliente">
+        <input type="hidden" id="cliente-id">
+        <label>Nombre *
+          <input type="text" id="cliente-nombre" required>
+        </label>
+        <label>Apellido
+          <input type="text" id="cliente-apellido">
+        </label>
+        <div class="fila">
+          <label>Teléfono
+            <input type="text" id="cliente-telefono">
+          </label>
+          <label>Email
+            <input type="email" id="cliente-email">
+          </label>
+        </div>
+        <label>Notas
+          <textarea id="cliente-notas" rows="2"></textarea>
+        </label>
+        <div class="modal-acciones">
+          <button type="button" class="btn" data-cerrar-modal>Cancelar</button>
+          <button type="submit" class="btn btn-primario">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal estatus -->
+  <div id="modal-estatus" class="modal oculto">
+    <div class="modal-contenido">
+      <h2>Cambiar estatus</h2>
+      <input type="hidden" id="estatus-pedido-id">
+      <label>Estatus
+        <select id="estatus-select"></select>
+      </label>
+      <div class="modal-acciones">
+        <button type="button" class="btn" data-cerrar-modal>Cancelar</button>
+        <button type="button" id="btn-guardar-estatus" class="btn btn-primario">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal historial cliente -->
+  <div id="modal-historial" class="modal oculto">
+    <div class="modal-contenido">
+      <h2 id="titulo-historial">Historial</h2>
+      <div id="contenido-historial"></div>
+      <div class="modal-acciones">
+        <button type="button" class="btn" data-cerrar-modal>Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# Base de datos — nunca se sube
+pedidos.db
+pedidos.db-journal
+pedidos.db-wal
+pedidos.db-shm
+
+# Variables de entorno / secretos
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Sistema operativo / editores
+.DS_Store
+.vscode/
+.idea/
