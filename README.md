@@ -23,9 +23,33 @@ Pensada para volúmenes chicos (~10 pedidos al mes), código simple y legible.
 
 Python 3 + Flask · SQLite (sin ORM) · HTML/CSS/JS vanilla · IMAP (`imaplib`) · Anthropic SDK.
 
-## 🚀 Instalación
+## ⚡ Inicio rápido (un comando)
 
-Necesitás **Python 3.8+**.
+Necesitás tener instalados **git** y **Python 3.8+**. Después:
+
+**macOS / Linux**
+```bash
+git clone https://github.com/marcel-lucidy/sistema-pedidos.git && cd sistema-pedidos && ./run.sh
+```
+
+**Windows**
+```bat
+git clone https://github.com/marcel-lucidy/sistema-pedidos.git
+cd sistema-pedidos
+run.bat
+```
+
+El script crea el entorno virtual, instala las dependencias, elige un puerto
+libre (esquivando el conflicto del 5000 en Mac) y abre la app en tu navegador.
+Para detener el servidor: `Ctrl+C`.
+
+> No tenés git o Python? Bajalos de [git-scm.com](https://git-scm.com/downloads)
+> y [python.org](https://www.python.org/downloads/). En Windows, marcá
+> "Add Python to PATH" al instalar.
+
+## 🛠️ Instalación manual (paso a paso)
+
+Si preferís hacerlo a mano en vez de usar el script:
 
 ```bash
 # 1. Cloná el repo
@@ -36,11 +60,8 @@ cd sistema-pedidos
 python3 -m venv .venv
 source .venv/bin/activate        # en Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-```
 
-## ▶️ Cómo correr
-
-```bash
+# 3. Corré la app
 python app.py
 # Abrí http://127.0.0.1:5000 en tu navegador
 ```
@@ -48,8 +69,8 @@ python app.py
 La base de datos `pedidos.db` se crea sola la primera vez.
 
 > **⚠️ macOS y el puerto 5000:** en Mac el *AirPlay Receiver* suele ocupar el
-> puerto 5000 y tu navegador llega a AirPlay en vez de a la app. Si no abre nada,
-> corré la app en otro puerto:
+> puerto 5000 y tu navegador llega a AirPlay en vez de a la app. El `run.sh` ya
+> lo resuelve solo; si corrés a mano, usá otro puerto:
 > ```bash
 > PORT=5001 python app.py        # luego abrí http://127.0.0.1:5001
 > ```
@@ -93,6 +114,8 @@ sistema-pedidos/
 │   ├── style.css
 │   └── app.js
 ├── requirements.txt
+├── run.sh               # arranque en un comando (macOS / Linux)
+├── run.bat              # arranque en un comando (Windows)
 └── .env.example
 ```
 
